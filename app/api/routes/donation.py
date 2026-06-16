@@ -1,10 +1,15 @@
 ﻿from datetime import datetime
-from fastapi import APIRouter, HTTPException, status
+
+from fastapi import APIRouter
 from sqlalchemy import select
+
 from app.api.deps import SessionDep, CurrentUser, CurrentSuperuser
 from app.crud import donation_crud, charity_project_crud
 from app.models.donation import Donation
-from app.schemas.donation import DonationCreate, DonationCreateResponse, DonationDB, DonationForUser
+from app.schemas.donation import (DonationCreate,
+                                  DonationCreateResponse,
+                                  DonationDB,
+                                  DonationForUser)
 from app.services.investment import invest_funds
 
 router = APIRouter(prefix="/donation", tags=["Пожертвования"])
@@ -39,7 +44,8 @@ async def create_donation(
     open_projects = await charity_project_crud.get_uninvested(session)
     uninvested_donations = await donation_crud.get_uninvested(session)
 
-    updated_projects, updated_donations = invest_funds(open_projects, uninvested_donations)
+    updated_projects, updated_donations = invest_funds(open_projects,
+                                                       uninvested_donations)
 
     for project in updated_projects:
         session.add(project)

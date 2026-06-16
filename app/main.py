@@ -1,9 +1,10 @@
 from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
+
 from app.api.routes import charity_project, donation
-from app.users.router import router as user_router  # ← Правильно
+from app.users.router import router as user_router
 from app.core.db import async_engine, Base
-from app.models import CharityProject, Donation, User
 
 
 @asynccontextmanager

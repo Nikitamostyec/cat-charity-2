@@ -9,7 +9,10 @@ class CRUDCharityProject(CRUDBase):
     def __init__(self):
         super().__init__(CharityProject)
 
-    async def get_by_name(self, session: AsyncSession, name: str, exclude_id: int = None):
+    async def get_by_name(self,
+                          session: AsyncSession,
+                          name: str,
+                          exclude_id: int = None):
         query = select(self.model).where(self.model.name == name)
         if exclude_id:
             query = query.where(self.model.id != exclude_id)
