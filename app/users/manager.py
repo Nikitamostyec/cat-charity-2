@@ -6,6 +6,7 @@ from fastapi_users.exceptions import InvalidPasswordException
 
 from app.models.user import User
 from app.core.config import settings
+from constants import MIN_PASSWORD
 
 
 class UserManager(IntegerIDMixin, BaseUserManager[User, int]):
@@ -14,21 +15,24 @@ class UserManager(IntegerIDMixin, BaseUserManager[User, int]):
 
     async def validate_password(self, password: str, user: User) -> None:
         """Валидация пароля"""
-        if len(password) < 3:
+        if len(password) < MIN_PASSWORD:
             raise InvalidPasswordException("Пароль слишком короткий")
         return await super().validate_password(password, user)
 
     async def on_after_register(self, user: User,
                                 request: Optional[Request] = None):
-        print(f"User {user.id} has registered.")
+        """Действие после регистрации пользователя."""
+        pass
 
     async def on_after_forgot_password(self, user: User,
                                        token: str,
                                        request: Optional[Request] = None):
-        print(f"User {user.id} has forgot their password Reset token: {token}")
+        """Действие после запроса на восстановление пароля."""
+        pass
 
     async def on_after_request_verify(self,
                                       user: User,
                                       token: str,
                                       request: Optional[Request] = None):
-        print(f"Verification requested for user {user.id}. Token: {token}")
+        """Действие после запроса на верификацию."""
+        pass
