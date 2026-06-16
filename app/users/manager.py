@@ -22,17 +22,14 @@ class UserManager(IntegerIDMixin, BaseUserManager[User, int]):
     async def on_after_register(self, user: User,
                                 request: Optional[Request] = None):
         """Действие после регистрации пользователя."""
-        pass
 
     async def on_after_forgot_password(self, user: User,
                                        token: str,
                                        request: Optional[Request] = None):
         """Действие после запроса на восстановление пароля."""
-        pass
 
     async def on_after_request_verify(self,
                                       user: User,
                                       token: str,
                                       request: Optional[Request] = None):
         """Действие после запроса на верификацию."""
-        pass
